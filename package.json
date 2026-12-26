@@ -1,0 +1,46 @@
+{
+  "name": "@elberpg/ex-assets",
+  "version": "1.0.0",
+  "description": "Create every Expo icon and splash image from one logo: iOS light, dark and tinted, Android adaptive and themed, splash, favicon and notification, with a preview to check them first.",
+  "bin": {
+    "ex-assets": "lib/cli.js"
+  },
+  "files": [
+    "lib/",
+    "README_ES.md",
+    "screenshots/",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "prepack": "npm run typecheck && npm run build && npm test"
+  },
+  "keywords": ["expo", "react-native", "icon", "app-icon", "splash-screen", "adaptive-icon", "favicon", "assets", "generator", "cli"],
+  "author": "elberpg",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/elber-code/ex-assets.git"
+  },
+  "homepage": "https://github.com/elber-code/ex-assets#readme",
+  "bugs": {
+    "url": "https://github.com/elber-code/ex-assets/issues"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "dependencies": {
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsup": "^9.0.0",
+    "typescript": "^6.0.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
