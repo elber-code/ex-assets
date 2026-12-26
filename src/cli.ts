@@ -12,6 +12,7 @@ const HELP = `
 
     Creates a folder with every image that Expo uses, and a preview to check them.
     Your project does not change: you move the images when they look right.
+    The best logo is square, with no background, and an SVG or a PNG of 1024 x 1024.
 
     ex-assets logo.png                      creates logo-assets/
     ex-assets logo.png --bg "#208AEF"       with your color

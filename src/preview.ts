@@ -1,5 +1,5 @@
 import { appJson } from './appJson';
-import { parseBackground } from './color';
+import { parseBackground, toRgb } from './color';
 import { dimensions, type Config } from './config';
 
 /** Marks the folders made by this command, the only ones it replaces without asking. */
@@ -13,10 +13,12 @@ const STYLE = `
 *{box-sizing:border-box}
 body{margin:0 auto;max-width:1080px;padding:40px 24px 64px;background:var(--page);color:var(--text);font:15px/1.5 system-ui,sans-serif}
 h1{font-size:26px;margin:0}h2{font-size:17px;margin:36px 0 12px}p{margin:4px 0 0;color:var(--soft)}
-.row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:16px}
-figure{margin:0;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:14px;text-align:center}
+.row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:28px}
+figure{margin:0;text-align:center}
 figcaption{margin-top:12px;font-size:13px;color:var(--soft)}
 .icon{position:relative;width:120px;height:120px;margin:0 auto;overflow:hidden}
+/* Una línea fina, para que un icono blanco o negro no se pierda en la página. */
+.icon::before{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;box-shadow:inset 0 0 0 1px #8884}
 .icon img{position:absolute;inset:0;width:100%;height:100%}
 .ios{border-radius:27px}.circle{border-radius:50%}.squircle{border-radius:36px}.play{border-radius:24px}
 /* Android solo muestra 72 de los 108 dp de cada capa. */
@@ -27,12 +29,12 @@ figcaption{margin-top:12px;font-size:13px;color:var(--soft)}
 .phone{width:150px;height:300px;border-radius:24px;border:1px solid var(--line);display:grid;place-items:center;margin:0 auto}
 .phone img{width:77px}
 .tab{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);font-size:13px}.tab img{width:16px;height:16px}
-.bar{display:flex;align-items:center;gap:10px;width:220px;padding:10px 14px;border-radius:12px;background:#24272e;color:#fff;font-size:13px}.bar img{width:20px;height:20px}
+.bar{display:flex;align-items:center;gap:12px;width:220px;padding:14px;border-radius:16px;background:#e7e5ee;color:#1b1b1f;font-size:13px}.badge{display:grid;place-items:center;width:30px;height:30px;border-radius:50%}.badge img{width:20px;height:20px}
 .wide{width:512px;max-width:100%;display:block}
 .files{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
-.files figure{padding:12px}.files b{display:block;color:var(--text);font-weight:600;overflow-wrap:anywhere}
-.checks{border-radius:8px;overflow:hidden;background:repeating-conic-gradient(#c3c7cf 0 25%,#dfe2e7 0 50%) 0/16px 16px}
-.checks img{display:block;width:100%;height:120px;object-fit:scale-down}
+.files b{display:block;color:var(--text);font-weight:600;overflow-wrap:anywhere}
+.checks{width:fit-content;margin:0 auto;border-radius:8px;overflow:hidden;background:repeating-conic-gradient(#c3c7cf 0 25%,#dfe2e7 0 50%) 0/16px 16px}
+.checks img{display:block;max-width:100%;max-height:120px}
 pre{margin:0;padding:18px;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;font-size:13px}
 button{margin:14px 0 10px;padding:7px 14px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:inherit;font:inherit;cursor:pointer}
 `;
@@ -46,6 +48,10 @@ export function previewHtml(config: Config, source: string, version: string): st
   const figure = (content: string, caption: string) => `<figure>${content}<figcaption>${caption}</figcaption></figure>`;
   const section = (title: string, figures: string[]) => (figures.length ? `<h2>${title}</h2><div class="row">${figures.join('')}</div>` : '');
   const color = parseBackground(config.background)?.colors[0] ?? '#ffffff';
+
+  // Android pone el icono blanco en un círculo de color, y lo oscurece si es muy claro.
+  const { r, g, b } = toRgb(color);
+  const badge = 0.2126 * r + 0.7152 * g + 0.0722 * b > 180 ? '#5f6368' : color;
 
   const iphone: string[] = [];
   if (has('icon.png')) iphone.push(figure(`<div class="icon ios">${img('icon.png')}</div>`, 'Light'));
@@ -65,7 +71,7 @@ export function previewHtml(config: Config, source: string, version: string): st
 
   const others: string[] = [];
   if (has('splash-icon.png')) others.push(figure(`<div class="phone" style="background:${color}">${img('splash-icon.png')}</div>`, 'Splash screen'));
-  if (has('notification-icon.png')) others.push(figure(`<div class="bar">${img('notification-icon.png')}<span>New message</span></div>`, 'Android notification'));
+  if (has('notification-icon.png')) others.push(figure(`<div class="bar"><span class="badge" style="background:${badge}">${img('notification-icon.png')}</span><span>New message</span></div>`, 'Android notification'));
   if (has('favicon.png')) others.push(figure(`<div class="tab">${img('favicon.png')}<span>My app</span></div>`, 'Browser tab'));
 
   const play: string[] = [];

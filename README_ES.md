@@ -55,7 +55,11 @@ Crea `logo-assets/`:
 | `notification-icon.png` | Las notificaciones de Android |
 | `preview.html` | Ábrelo para ver cómo quedan |
 
-El logo puede ser PNG, SVG, JPG o WebP. Lo mejor es un SVG, o un PNG de 1024 × 1024 con fondo transparente.
+### Recomendaciones para tu logo
+
+- **Sin fondo.** Con fondo transparente se ve bien en todos. Si trae un fondo sólido, la silueta de Android y las notificaciones salen como un cuadrado.
+- **Cuadrado**, o casi. Uno muy ancho o muy alto también funciona, pero queda pequeño, porque tiene que caber completo.
+- **Grande.** Un SVG, o un PNG de 1024 × 1024. También acepta JPG y WebP.
 
 Para darle otro nombre a la carpeta, escríbelo al final:
 
@@ -98,7 +102,7 @@ npx @elberpg/ex-assets logo.png mis-iconos
 
 El icono y el splash se ven al volver a compilar la app, no en Expo Go.
 
-Si usas `expo-notifications`, agrega también su icono: `["expo-notifications", { "icon": "./assets/images/notification-icon.png" }]`.
+Si usas `expo-notifications`, agrega también su icono: `["expo-notifications", { "icon": "./assets/images/notification-icon.png", "color": "#208aef" }]`. Android lo muestra en blanco, dentro de un círculo de ese color.
 
 ## Google Play
 
@@ -130,7 +134,7 @@ npx @elberpg/ex-assets init --bg "#208AEF"
     "android-icon-monochrome.png": { "size": 1024, "scale": 0.43, "background": "transparent", "logo": "#ffffff" },
     "splash-icon.png": { "size": 1024, "scale": 0.6, "background": "transparent" },
     "favicon.png": { "size": 64, "scale": 1, "background": "transparent" },
-    "notification-icon.png": { "size": 96, "scale": 1, "background": "transparent", "logo": "#ffffff" }
+    "notification-icon.png": { "size": 96, "scale": 0.85, "background": "transparent", "logo": "#ffffff" }
   }
 }
 ```

@@ -34,7 +34,8 @@ export const EXPO_CONFIG: Config = {
     'android-icon-monochrome.png': { size: 1024, scale: ANDROID_SCALE, background: 'transparent', logo: '#ffffff' },
     'splash-icon.png': { size: 1024, scale: 0.6, background: 'transparent' },
     'favicon.png': { size: 64, scale: 1, background: 'transparent' },
-    'notification-icon.png': { size: 96, scale: 1, background: 'transparent', logo: '#ffffff' },
+    // El mismo margen que llevan los iconos del sistema; al 100 % se ve más grande que los demás.
+    'notification-icon.png': { size: 96, scale: 0.85, background: 'transparent', logo: '#ffffff' },
   },
 };
 
